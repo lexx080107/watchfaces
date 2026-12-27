@@ -21,6 +21,20 @@ class ProjectModelTests(unittest.TestCase):
         self.assertEqual(len(restored.elements), 2)
         self.assertEqual(restored.elements[0].image_bytes(), b"fake-image-data")
 
+    def test_fractional_element_dimensions_are_normalized_for_qt(self):
+        element = Element(
+            name="Время", kind="text",
+            x=55.92, y=153.78, width=466 * 0.76, height=90.0,
+        )
+        self.assertEqual(element.width, 354)
+        self.assertEqual(element.height, 90)
+        self.assertIsInstance(element.width, int)
+        self.assertIsInstance(element.height, int)
+
+    def test_invalid_element_dimensions_are_rejected(self):
+        with self.assertRaises(ValueError):
+            Element(name="Пустой", width=0.2, height=10)
+
     def test_invalid_shape_rejected(self):
         with self.assertRaises(ValueError):
             Project(shape="oval")
