@@ -298,10 +298,17 @@ class MainWindow(QMainWindow):
         self._refresh()
 
     def open_library(self):
-        dialog = LibraryDialog(self)
-        dialog.template_selected.connect(self.add_template)
-        dialog.hwt_downloaded.connect(self.open_hwt_file)
-        dialog.exec()
+        try:
+            dialog = LibraryDialog(self)
+            dialog.template_selected.connect(self.add_template)
+            dialog.hwt_downloaded.connect(self.open_hwt_file)
+            dialog.exec()
+        except Exception as exc:
+            QMessageBox.critical(
+                self,
+                "Не удалось открыть библиотеку",
+                f"Библиотека не открылась. Программа продолжит работу.\\n\\n{exc}",
+            )
 
     def add_template(self, key: str):
         w, h = self.project.width, self.project.height
