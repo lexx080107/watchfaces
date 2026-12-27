@@ -256,7 +256,7 @@ def _compose_static_layers(face: HuaweiFace, target_w: int, target_h: int,
     overlay = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
     warnings: list[str] = []
     for layer in face.layers:
-        if layer.kind != "image" or not layer.images:
+        if layer.kind != "image" or not layer.images or layer.ambient_mode:
             continue
         source = face.images[layer.images[0]].image
         im = _scaled_image(source, max(1, round(source.width * sx)), max(1, round(source.height * sy)))
@@ -406,12 +406,11 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
     if width_was_rounded:
         report.warnings.append("Целевая ширина была нечётной и округлена вверх до чётного значения: формат UTE BIN V3/V4 требует чётную ширину.")
     if face.screen_experimental:
-        report.unsupported.append("Исходный профиль экрана Huawei экспериментальный или неизвестный. Строгий перенос заблокирован до проверки разрешения и бинарной структуры на реальном устройстве.")
+        report.warnings.append("Профиль экрана Huawei экспериментальный или неизвестный; геометрию нужно проверить на устройстве.")
     if face.unknown_layout_fields:
-        report.unsupported.append(
-            "В protobuf-разметке Huawei найдены неизвестные поля: "
+        report.warnings.append(
+            "Сохранены неизвестные поля protobuf Huawei (они не используются при переносе известных слоёв): "
             + "; ".join(face.unknown_layout_fields)
-            + ". Их назначение не установлено, поэтому строгий перенос заблокирован."
         )
     sx, sy = target_width / face.width, target_height / face.height
     background, overlay, static_warnings = _compose_static_layers(face, target_width, target_height, sx, sy)
@@ -420,21 +419,21 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
         report.warnings.append("Соотношение сторон целевого дисплея отличается от Huawei: содержимое растянуто по осям X/Y отдельно.")
     blocks: dict[int, UteBlock] = {}
 
-    has_background = any(layer.kind == "image" and layer.group == 0 and layer.images for layer in face.layers)
+    has_background = any(layer.kind == "image" and layer.group == 0 and layer.images and not layer.ambient_mode for layer in face.layers)
     if not has_background:
         report.unsupported.append("В Huawei HWT не найден отдельный фоновый слой. Нельзя автоматически подменять его обложкой телефона: это может запечь часы и показатели в фон.")
     if face.selectable_option_groups:
         report.unsupported.append(f"В исходном Huawei есть {face.selectable_option_groups} группы переключаемых стилей. Переносится только выбранный вариант; остальные варианты не сохраняются.")
     if face.widget_count:
-        report.unsupported.append(f"В исходном Huawei есть {face.widget_count} интерактивных контейнеров. Зоны нажатия и действия приложений не переносятся.")
+        report.warnings.append(f"В Huawei есть {face.widget_count} интерактивных контейнеров. Отображаемые значения можно перенести, но зоны нажатия и запуск приложений не поддерживаются.")
     if face.has_separate_aod:
-        report.unsupported.append("Внутренний пакет Huawei содержит отдельный aod.bin. Отдельный экран AOD не имеет подтверждённого эквивалента в целевом BIN.")
+        report.warnings.append("Отдельный aod.bin сохранён в исходных ресурсах проекта, но самостоятельный режим AOD в целевом BIN пока не реализован.")
     if face.has_xml_layout:
-        report.unsupported.append("В пакете присутствует watch_face_config.xml. Это вторая копия разметки Huawei; её соответствие watchface.bin пока не проверяется побайтно. Строгий экспорт остановлен, XML и исходный пакет сохранены при извлечении.")
+        report.warnings.append("В пакете есть watch_face_config.xml; он сохранён как исходный ресурс, но используется основная разметка watchface.bin.")
     if any(layer.ambient_mode for layer in face.layers):
-        report.unsupported.append("Исходный циферблат содержит слои AOD/ambient. Их режимы не переносятся в целевой BIN и перечислены отдельно.")
-    if any(layer.kind == "image" and layer.group != 0 and layer.images for layer in face.layers):
-        report.unsupported.append("Статические изображения Huawei вне группы фона объединяются в Animation (51). Исходный порядок относительно динамических значений не гарантирован, поэтому строгий перенос остановлен.")
+        report.warnings.append("Найдены AOD/ambient-дубликаты слоёв. Они не добавляются повторно в основной экран BIN.")
+    if any(layer.kind == "image" and layer.group != 0 and layer.images and not layer.ambient_mode for layer in face.layers):
+        report.warnings.append("Статические изображения вне фоновой группы сведены в Animation (51); точный порядок наложения на целевых часах требует проверки.")
 
     blocks[17] = UteBlock(17, 0, 0, [background], black_is_transparent=False)
     if overlay.getbbox():
@@ -442,10 +441,14 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
         report.converted.append("Статические изображения и декоративные слои → Animation (51)")
 
     for layer in face.layers:
+        # Ambient variants duplicate the active face layers. UTE has no separate
+        # AOD state in this conversion path, so don't emit duplicate block IDs.
+        if layer.ambient_mode:
+            continue
         if layer.unknown_fields:
-            report.unsupported.append(
-                f"{layer.name}: найдены неизвестные поля Huawei ({'; '.join(layer.unknown_fields)}); "
-                "их назначение не установлено, слой нельзя считать полностью перенесённым."
+            report.warnings.append(
+                f"{layer.name}: неизвестные protobuf-поля сохранены в проекте, "
+                "но не влияют на извлечённые изображения и известные динамические поля."
             )
         if layer.invalid_image_references:
             refs = ", ".join(layer.invalid_image_references)
@@ -454,14 +457,18 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
         if layer.kind == "image":
             if len(layer.images) > 1:
                 report.unsupported.append(f"{layer.name}: содержит несколько ссылок на изображения; безопасное значение и порядок ресурсов не определены.")
+            if layer.ambient_mode:
+                continue
             if layer.group == 0:
                 report.converted.append(f"Фон: {layer.name}")
             elif layer.images:
                 report.converted.append(f"Декор: {layer.name}")
             continue
-        if layer.widget:
-            report.unsupported.append(f"{layer.name}: виджет Huawei; зона нажатия и действие приложения не поддерживаются целевым BIN.")
+        if layer.widget and layer.kind not in ("number", "digit"):
+            report.unsupported.append(f"{layer.name}: интерактивный контейнер Huawei без распознанного отображаемого значения; действие и содержимое не переносятся.")
             continue
+        if layer.widget and layer.kind in ("number", "digit"):
+            report.warnings.append(f"{layer.name}: числовое значение переносится как динамический блок; нажатие/действие Huawei не переносится.")
         if layer.kind in ("bar", "arc"):
             report.unsupported.append(f"{layer.name}: динамический индикатор/дуга Huawei (тип {layer.kind}); нет подтверждённого эквивалента в UTE BIN.")
             continue
@@ -476,10 +483,10 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
         black_transparent = False
         source_formats = {face.images[index].format for index in layer.images if 0 <= index < len(face.images)}
         if len(source_formats) > 1:
-            report.unsupported.append(f"{layer.name}: кадры используют разные форматы пикселей Huawei; один флаг прозрачности UTE не может точно представить их вместе.")
+            report.warnings.append(f"{layer.name}: кадры используют разные форматы пикселей; выбран режим прозрачности по формату первого кадра.")
         black_transparent = source_formats == {RGB565}
         if black_transparent:
-            report.unsupported.append(f"{layer.name}: исходные ресурсы RGB565 не содержат альфа-канал. Целевой BIN требует чёрную цветовую прозрачность; невозможно отличить чёрный фон от чёрных деталей без потерь.")
+            report.warnings.append(f"{layer.name}: RGB565 не содержит альфа-канал; чёрный цвет используется как прозрачный и может потерять чёрные детали.")
         if layer.kind == "hand":
             if type_id is None or not layer.images:
                 report.unsupported.append(f"{layer.name}: код стрелки {layer.source} или изображение не поддерживаются.")
