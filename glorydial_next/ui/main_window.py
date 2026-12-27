@@ -22,12 +22,13 @@ from glorydial_next.ui.dialogs.hwt_porting import HwtPortingDialog
 
 APP_QSS = r"""
 QMainWindow, QWidget { background: #151B24; color: #E8EEF5; font-family: 'Segoe UI'; font-size: 10pt; }
-QMenuBar { background: #1B2633; color: #E8EEF5; padding: 7px 10px; border-bottom: 1px solid #2E4052; }
 QLabel { background: transparent; }
+QMenuBar { background: #1B2633; color: #E8EEF5; padding: 7px 10px; border-bottom: 1px solid #2E4052; }
+QMenuBar::item:selected, QMenu::item:selected { background: #314B63; }
+QMenu { background: #202D3B; border: 1px solid #40566B; }
 QLabel#sectionTitle { color: #77C9F4; font-size: 9pt; font-weight: 700; letter-spacing: 1.2px; padding: 3px 0 7px 0; border-bottom: 1px solid #34495C; }
 QLabel#mutedText { color: #9BAABD; font-size: 9pt; }
-QWidget#sidePanel { background: #1C2734; border: 1px solid #34485B; border-radius: 12px; }
-QWidget#timelinePanel { background: #1C2734; border: 1px solid #34485B; border-radius: 12px; }
+QWidget#sidePanel, QWidget#timelinePanel { background: #1C2734; border: 1px solid #34485B; border-radius: 12px; }
 QGraphicsView#watchCanvas { background: #101720; border: 1px solid #2B3C4E; border-radius: 14px; }
 QTreeWidget, QListWidget { background: #141E29; border: 1px solid #34495C; border-radius: 8px; padding: 7px; outline: 0; }
 QTreeWidget::item, QListWidget::item { padding: 10px 8px; border-radius: 6px; margin: 2px 0; }
@@ -51,29 +52,6 @@ QSplitter::handle { background: #151B24; width: 7px; }
 QScrollBar:vertical { background: #141E29; width: 10px; margin: 2px; }
 QScrollBar::handle:vertical { background: #40566B; border-radius: 5px; min-height: 28px; }
 QScrollBar::handle:vertical:hover { background: #5B88A8; }
-QMenuBar::item:selected, QMenu::item:selected { background: #31465B; }
-QMenu { background: #202936; border: 1px solid #3B4B5D; }
-QToolBar { background: #202936; border: none; border-bottom: 1px solid #334254; spacing: 7px; padding: 8px 10px; }
-QToolButton { background: #2A3746; border: 1px solid #405267; border-radius: 6px; padding: 7px 11px; color: #F1F6FC; }
-QToolButton:hover { background: #354A60; border-color: #68B9E8; }
-QToolButton:pressed { background: #213A50; }
-QStatusBar { background: #202936; color: #9EADBC; border-top: 1px solid #334254; }
-QFrame#sidePanel, QWidget#sidePanel { background: #202936; border: 1px solid #334254; border-radius: 9px; }
-QWidget#timelinePanel { background: #202936; border: 1px solid #334254; border-radius: 9px; }
-QLabel#sectionTitle { color: #8ECDF1; font-size: 9pt; font-weight: 700; letter-spacing: 1px; }
-QLabel#mutedText { color: #92A1B1; }
-QTreeWidget, QListWidget { background: #18212C; border: 1px solid #354658; border-radius: 6px; padding: 5px; outline: 0; }
-QTreeWidget::item, QListWidget::item { padding: 8px 6px; border-radius: 4px; }
-QTreeWidget::item:selected, QListWidget::item:selected { background: #31516B; color: white; }
-QLineEdit, QSpinBox, QComboBox { background: #18212C; border: 1px solid #405267; border-radius: 5px; padding: 6px; color: #EEF4FA; min-height: 22px; }
-QPushButton { background: #2D3C4D; border: 1px solid #43566B; border-radius: 6px; padding: 7px 10px; color: #EAF2F9; }
-QPushButton:hover { background: #3A5067; }
-QPushButton#primaryButton { background: #1676A8; border-color: #2397D2; font-weight: 600; }
-QPushButton#primaryButton:hover { background: #218FC2; }
-QPushButton#dangerButton { color: #FFB0A8; }
-QSplitter::handle { background: #171D26; width: 5px; }
-QScrollBar:vertical { background: #18212C; width: 10px; }
-QScrollBar::handle:vertical { background: #43576B; border-radius: 4px; min-height: 25px; }
 """
 
 
