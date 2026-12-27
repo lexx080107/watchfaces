@@ -323,6 +323,14 @@ def test_real_huawei_sample_one_keeps_live_digits_hands_and_metric_widgets():
     assert any("Шаги" in item and "25" in item for item in result.report.converted)
     assert any("Калории" in item and "30" in item for item in result.report.converted)
     assert any("Пульс" in item and "19" in item for item in result.report.converted)
+    arrows = {block.type_id: block for block in result.blocks if block.type_id in {1, 2, 3}}
+    assert arrows[1].arrow_full_length == 171
+    assert arrows[1].arrow_length_to_center == 158
+    assert arrows[1].arrow_width == 84
+    assert arrows[2].arrow_full_length == 255  # UTE ArrowInfo byte limit
+    assert arrows[2].arrow_length_to_center == 246
+    assert arrows[2].arrow_width == 84
+    assert not any("точку вращения" in item for item in result.report.unsupported)
 
 
 def test_real_huawei_sample_two_legacy_binary_version_is_readable():
