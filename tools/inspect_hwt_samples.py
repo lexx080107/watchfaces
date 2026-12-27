@@ -85,6 +85,11 @@ for sample_name in ("1.hwt", "2.hwt"):
             "align": layer.align, "ambient": layer.ambient_mode,
             "widget": layer.widget, "unknown": layer.unknown_fields,
             "invalid_refs": layer.invalid_image_references,
+            "raw_fields": layer.raw_fields,
+            "image_sizes": [
+                [face.images[index].width, face.images[index].height]
+                for index in layer.images if 0 <= index < len(face.images)
+            ],
         }, ensure_ascii=False))
     try:
         result = port_huawei_semantic(face, allow_partial=True)
