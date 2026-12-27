@@ -338,7 +338,12 @@ def test_real_huawei_sample_two_legacy_binary_version_is_readable():
     if not sample.is_file():
         return
     face = open_hwt(sample)
+    assert sum(layer.kind == "digit" for layer in face.layers) == 10
+    assert sum(layer.kind == "rotary" for layer in face.layers) == 2
+    assert sum(layer.kind == "text" for layer in face.layers) == 7
+    assert face.widget_count == 0
     result = port_huawei_semantic(face, allow_partial=True)
     summary = verify_ute_bin(result.bin_data)
     assert summary["crc32_ok"] is True
-    assert {10, 17}.issubset({block.type_id for block in result.blocks})
+    block_ids = {block.type_id for block in result.blocks}
+    assert {10, 11, 15, 17, 57, 58, 59, 60, 65, 66}.issubset(block_ids)
