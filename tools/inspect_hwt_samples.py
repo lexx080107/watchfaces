@@ -4,22 +4,29 @@ from pathlib import Path
 import json
 import sys
 
+# GitHub Actions on Windows may use cp1252 for stdout. HWT metadata contains
+# Russian names, so force UTF-8 before printing any decoded archive content.
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
 # When executed as ``python tools/inspect_hwt_samples.py``, Python places
 # tools/ (not the repository root) at sys.path[0]. Add the checkout root so
-# the application package can be imported reliably in GitHub Actions.
+# the application package and sample archives resolve from any working dir.
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from glorydial_next.porting.huawei_hwt import open_hwt
-from glorydial_next.porting.converter import port_huawei_semantic, PortingError
+from glorydial_next.porting.converter import port_huawei_semantic
 
-for path in (Path("1.hwt"), Path("2.hwt")):
+for sample_name in ("1.hwt", "2.hwt"):
+    path = ROOT / sample_name
     if not path.is_file():
         print(f"MISSING: {path}")
         continue
     face = open_hwt(path)
-    print(f"\n===== {path} =====")
+    print(f"\n===== {path.name} =====")
     print(json.dumps({
         "title": face.title, "device": face.device_name, "screen_code": face.screen_code,
         "size": [face.width, face.height], "image_count": face.image_count,
