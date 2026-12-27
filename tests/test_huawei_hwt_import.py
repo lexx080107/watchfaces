@@ -184,7 +184,7 @@ def test_off_center_huawei_hand_pivot_is_reported(tmp_path):
     try:
         port_huawei_semantic(face)
     except PortingError as exc:
-        assert exc.report and any("точку вращения" in item for item in exc.report.unsupported)
+        assert exc.report and any("pivot" in item for item in exc.report.unsupported)
     else:
         raise AssertionError("non-centred Huawei pivot must be reported")
 
