@@ -98,80 +98,103 @@ class LayersPanel(QWidget):
 
 
 class PropertiesPanel(QWidget):
-    applied = pyqtSignal(str, dict)
+    changed = pyqtSignal(str, dict)
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("sidePanel")
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(14, 14, 14, 14)
-        layout.setSpacing(12)
-        layout.addWidget(SectionTitle("СВОЙСТВА"))
-        self.empty = QLabel("Выберите элемент на холсте\nили в списке слоёв, чтобы\nизменить его параметры.")
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(13)
+        layout.addWidget(SectionTitle("СВОЙСТВА ЭЛЕМЕНТА"))
+        self.empty = QLabel("Выберите элемент на холсте или в списке слоёв. Его параметры появятся здесь.")
         self.empty.setObjectName("mutedText")
         self.empty.setWordWrap(True)
         layout.addWidget(self.empty)
         self.form_widget = QWidget()
         form = QFormLayout(self.form_widget)
         form.setContentsMargins(0, 0, 0, 0)
-        form.setSpacing(10)
+        form.setSpacing(11)
         self.name = QLineEdit()
-        self.x = QSpinBox(); self.x.setRange(-4096, 4096)
-        self.y = QSpinBox(); self.y.setRange(-4096, 4096)
-        self.width = QSpinBox(); self.width.setRange(1, 4096)
-        self.height = QSpinBox(); self.height.setRange(1, 4096)
-        self.rotation = QSpinBox(); self.rotation.setRange(-360, 360)
+        self.x = QSpinBox(); self.x.setRange(-4096, 4096); self.x.setSuffix(" px")
+        self.y = QSpinBox(); self.y.setRange(-4096, 4096); self.y.setSuffix(" px")
+        self.width = QSpinBox(); self.width.setRange(1, 4096); self.width.setSuffix(" px")
+        self.height = QSpinBox(); self.height.setRange(1, 4096); self.height.setSuffix(" px")
+        self.rotation = QSpinBox(); self.rotation.setRange(-360, 360); self.rotation.setSuffix("°")
         self.text = QLineEdit()
-        self.font_size = QSpinBox(); self.font_size.setRange(6, 256)
+        self.font_size = QSpinBox(); self.font_size.setRange(6, 256); self.font_size.setSuffix(" px")
         self.color = QLineEdit()
-        for widget in (self.name, self.x, self.y, self.width, self.height, self.text, self.font_size, self.color):
+        self.color.setPlaceholderText("#FFFFFF")
+        for widget in (self.name, self.x, self.y, self.width, self.height, self.text, self.font_size, self.color, self.rotation):
             widget.setObjectName("propertyInput")
         form.addRow("Название", self.name)
-        form.addRow("Положение X", self.x)
-        form.addRow("Положение Y", self.y)
+        form.addRow("Координата X", self.x)
+        form.addRow("Координата Y", self.y)
         form.addRow("Ширина", self.width)
         form.addRow("Высота", self.height)
-        form.addRow("Поворот, °", self.rotation)
+        form.addRow("Поворот", self.rotation)
         form.addRow("Текст", self.text)
         form.addRow("Размер шрифта", self.font_size)
         form.addRow("Цвет текста", self.color)
         layout.addWidget(self.form_widget)
-        self.apply_btn = QPushButton("Применить изменения")
-        self.apply_btn.setObjectName("primaryButton")
-        self.apply_btn.clicked.connect(self._apply)
-        layout.addWidget(self.apply_btn)
+        self.hint = QLabel("Предпросмотр обновляется сразу при изменении параметров.")
+        self.hint.setObjectName("mutedText")
+        self.hint.setWordWrap(True)
+        layout.addWidget(self.hint)
         layout.addStretch(1)
         self._element_id: str | None = None
         self._kind = ""
+        self._controls = (self.name, self.x, self.y, self.width, self.height,
+                          self.rotation, self.text, self.font_size, self.color)
+        self.name.textEdited.connect(self._emit_change)
+        self.text.textEdited.connect(self._emit_change)
+        self.color.textEdited.connect(self._emit_change)
+        for control in (self.x, self.y, self.width, self.height, self.rotation, self.font_size):
+            control.valueChanged.connect(self._emit_change)
 
     def show_element(self, element: Element | None):
         self._element_id = element.element_id if element else None
         self.empty.setVisible(element is None)
         self.form_widget.setVisible(element is not None)
-        self.apply_btn.setVisible(element is not None)
+        self.hint.setVisible(element is not None)
         if not element:
             return
         self._kind = element.kind
-        self.name.setText(element.name)
-        self.x.setValue(round(element.x)); self.y.setValue(round(element.y))
-        self.width.setValue(element.width); self.height.setValue(element.height)
-        self.rotation.setValue(round(element.rotation))
-        self.text.setText(element.text)
-        self.font_size.setValue(element.font_size)
-        self.color.setText(element.color)
+        values = (
+            (self.name, element.name), (self.x, round(element.x)),
+            (self.y, round(element.y)), (self.width, element.width),
+            (self.height, element.height), (self.rotation, round(element.rotation)),
+            (self.text, element.text), (self.font_size, element.font_size),
+            (self.color, element.color),
+        )
+        for control, value in values:
+            control.blockSignals(True)
+            if isinstance(control, QLineEdit):
+                control.setText(str(value))
+            else:
+                control.setValue(int(value))
+            control.blockSignals(False)
         is_text = element.kind == "text"
-        self.text.setEnabled(is_text); self.font_size.setEnabled(is_text); self.color.setEnabled(is_text)
+        self.text.setEnabled(is_text)
+        self.font_size.setEnabled(is_text)
+        self.color.setEnabled(is_text)
 
-    def _apply(self):
+    def _emit_change(self, *_args):
         if not self._element_id:
             return
-        values = {"name": self.name.text().strip() or "Элемент",
-                  "x": self.x.value(), "y": self.y.value(),
-                  "width": self.width.value(), "height": self.height.value(),
-                  "rotation": self.rotation.value()}
+        values = {
+            "name": self.name.text().strip() or "Элемент",
+            "x": self.x.value(), "y": self.y.value(),
+            "width": self.width.value(), "height": self.height.value(),
+            "rotation": self.rotation.value(),
+        }
         if self._kind == "text":
-            values.update(text=self.text.text(), font_size=self.font_size.value(), color=self.color.text().strip() or "#FFFFFF")
-        self.applied.emit(self._element_id, values)
+            values.update(
+                text=self.text.text(),
+                font_size=self.font_size.value(),
+                color=self.color.text().strip() or "#FFFFFF",
+            )
+        self.changed.emit(self._element_id, values)
 
 
 class TimelinePanel(QWidget):
