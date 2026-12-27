@@ -1,0 +1,47 @@
+"""Print a semantic inventory of the real Huawei HWT regression samples."""
+from collections import Counter
+from pathlib import Path
+import json
+
+from glorydial_next.porting.huawei_hwt import open_hwt
+from glorydial_next.porting.converter import port_huawei_semantic, PortingError
+
+for path in (Path("1.hwt"), Path("2.hwt")):
+    if not path.is_file():
+        print(f"MISSING: {path}")
+        continue
+    face = open_hwt(path)
+    print(f"\n===== {path} =====")
+    print(json.dumps({
+        "title": face.title, "device": face.device_name, "screen_code": face.screen_code,
+        "size": [face.width, face.height], "image_count": face.image_count,
+        "layer_count": face.layer_count, "kinds": dict(Counter(x.kind for x in face.layers)),
+        "option_groups": face.selectable_option_groups, "aod": face.has_separate_aod,
+        "xml_layout": face.has_xml_layout, "widgets": face.widget_count,
+        "unknown_layout_fields": face.unknown_layout_fields,
+        "archive_names": face.archive_names,
+    }, ensure_ascii=False, indent=2))
+    for layer in face.layers:
+        print(json.dumps({
+            "index": layer.layer_index, "name": layer.name, "kind": layer.kind,
+            "group": layer.group, "source": layer.source, "x": layer.x, "y": layer.y,
+            "width": layer.width, "height": layer.height, "images": layer.images,
+            "defaults": layer.default_images, "sign_image": layer.sign_image,
+            "pivot": [layer.pivot_x, layer.pivot_y],
+            "angles": [layer.start_angle, layer.end_angle],
+            "radius": layer.radius, "line_width": layer.line_width,
+            "font_code": layer.font_code, "font_size": layer.font_size,
+            "align": layer.align, "ambient": layer.ambient_mode,
+            "widget": layer.widget, "unknown": layer.unknown_fields,
+            "invalid_refs": layer.invalid_image_references,
+        }, ensure_ascii=False))
+    try:
+        result = port_huawei_semantic(face, allow_partial=True)
+        print("BIN_BLOCKS:", json.dumps([
+            {"type": b.type_id, "x": b.x, "y": b.y, "frames": len(b.frames),
+             "size": [b.width, b.height], "arrow": [b.arrow_full_length,
+             b.arrow_length_to_center, b.arrow_width]} for b in result.blocks
+        ], ensure_ascii=False))
+        print("REPORT:", result.report.as_text())
+    except Exception as exc:
+        print("CONVERSION_ERROR:", type(exc).__name__, str(exc))
