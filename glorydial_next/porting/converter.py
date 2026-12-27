@@ -433,7 +433,7 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
     if any(layer.ambient_mode for layer in face.layers):
         report.warnings.append("Найдены AOD/ambient-дубликаты слоёв. Они не добавляются повторно в основной экран BIN.")
     if any(layer.kind == "image" and layer.group != 0 and layer.images and not layer.ambient_mode for layer in face.layers):
-        report.warnings.append("Статические изображения вне фоновой группы сведены в Animation (51); точный порядок наложения на целевых часах требует проверки.")
+        report.unsupported.append("Статические изображения вне фоновой группы сведены в Animation (51); точный порядок наложения относительно динамических блоков не подтверждён.")
 
     blocks[17] = UteBlock(17, 0, 0, [background], black_is_transparent=False)
     if overlay.getbbox():
