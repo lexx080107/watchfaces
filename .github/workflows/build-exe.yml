@@ -1,0 +1,65 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller pytest
+
+      - name: Generate application icon
+        run: python tools/make_icon.py
+
+      - name: Compile Python sources
+        run: python -m compileall -q glorydial_next tests main.py tools
+
+      - name: Run automated tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q tests --import-mode=importlib
+
+      - name: Build standalone EXE
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name "GloryDial Studio Next"
+          --icon "assets/glorydial.ico"
+          --collect-all PyQt6
+          --collect-all PIL
+          --collect-all numpy
+          --collect-all lz4
+          --add-data "glorydial_next/library/huawei_ru_catalog.json;glorydial_next/library"
+          --add-data "assets/glorydial.ico;assets"
+          main.py
+
+      - name: Verify EXE exists
+        run: |
+          if (!(Test-Path "dist/GloryDial Studio Next.exe")) { throw "EXE was not created" }
+          Get-Item "dist/GloryDial Studio Next.exe" | Format-List Name,Length
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GloryDial-Studio-Next-Windows
+          path: dist/GloryDial Studio Next.exe
+          if-no-files-found: error
+          retention-days: 30
