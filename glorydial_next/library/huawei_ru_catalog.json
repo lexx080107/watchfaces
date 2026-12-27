@@ -1,0 +1,1540 @@
+{
+  "schema_version": 1,
+  "title": "Русскоязычные циферблаты Huawei Watch / Watch Fit",
+  "updated_utc": "2026-12-27",
+  "language_policy": "Only entries explicitly marked Russian by their publisher or repository are included. Bilingual and English-only 4PDA entries are excluded.",
+  "sources": [
+    {
+      "name": "4PDA: HUAWEI Watch & HONOR Watch — каталог циферблатов",
+      "url": "https://4pda.to/forum/index.php?showtopic=1001247",
+      "note": "Скачивание идёт непосредственно из авторских публикаций; файлы не зеркалируются в этом пакете."
+    },
+    {
+      "name": "anrinion/huawei-watchfaces",
+      "url": "https://github.com/anrinion/huawei-watchfaces",
+      "note": "README сообщает, что все интерфейсы на русском; автор разрешает модификацию и распространение."
+    }
+  ],
+  "count": 71,
+  "items": [
+    {
+      "id": "4pda-001",
+      "name": "TGH_VM",
+      "filename": "TGH2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 687.6,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35330009/TGH2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-002",
+      "name": "TGH_VM",
+      "filename": "TGH_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2",
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 761.11,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35330013/TGH_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-003",
+      "name": "TSV13",
+      "filename": "TSV13.gt4_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6",
+        "Honor Watch GS Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 548.99,
+      "author": "vasia1371",
+      "download_url": "https://4pda.to/forum/dl/post/35336174/TSV13.gt4_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-004",
+      "name": "TSV13",
+      "filename": "TSV13_2.gt2_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 557.96,
+      "author": "vasia1371",
+      "download_url": "https://4pda.to/forum/dl/post/35336175/TSV13_2.gt2_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-005",
+      "name": "TSV13R",
+      "filename": "TSV13R.gt4_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6",
+        "Honor Watch GS Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 572.48,
+      "author": "vasia1371",
+      "download_url": "https://4pda.to/forum/dl/post/35337447/TSV13R.gt4_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Обновлённая версия TSV13.",
+      "features": []
+    },
+    {
+      "id": "4pda-006",
+      "name": "TSV13R",
+      "filename": "TSV13R2.gt2_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 569.98,
+      "author": "vasia1371",
+      "download_url": "https://4pda.to/forum/dl/post/35337450/TSV13R2.gt2_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Обновлённая версия TSV13.",
+      "features": []
+    },
+    {
+      "id": "4pda-007",
+      "name": "ARD_VM",
+      "filename": "ARD1_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 269.23,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35338448/ARD1_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Крупные цифры, AOD и быстрые действия.",
+      "features": []
+    },
+    {
+      "id": "4pda-008",
+      "name": "ARD_VM",
+      "filename": "ARD2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 273.39,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35338451/ARD2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Крупные цифры, AOD и быстрые действия.",
+      "features": []
+    },
+    {
+      "id": "4pda-009",
+      "name": "ARD_VM",
+      "filename": "ARD3_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 269.96,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35338458/ARD3_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Крупные цифры, AOD и быстрые действия.",
+      "features": []
+    },
+    {
+      "id": "4pda-010",
+      "name": "T-REX 3 Red",
+      "filename": "TREX3Red.gt3.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 3 Pro",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 5 Pro"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 1085.44,
+      "author": "OxygenBLR",
+      "download_url": "https://4pda.to/forum/dl/post/35340878/TREX3Red.gt3.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Красный вариант. Есть зоны нажатий и AOD.",
+      "features": [
+        "AOD",
+        "Тап-зоны"
+      ]
+    },
+    {
+      "id": "4pda-011",
+      "name": "T-REX 3 Blue",
+      "filename": "TREX 3 Blue.gt3.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 3 Pro",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 5 Pro"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 1005.54,
+      "author": "OxygenBLR",
+      "download_url": "https://4pda.to/forum/dl/post/35340879/TREX%2B3%2BBlue.gt3.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Синий вариант. Есть зоны нажатий и AOD.",
+      "features": [
+        "AOD",
+        "Тап-зоны"
+      ]
+    },
+    {
+      "id": "4pda-012",
+      "name": "SVALBARD",
+      "filename": "SVALBARD W.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6",
+        "Huawei Watch Ultimate",
+        "Huawei Watch 3",
+        "Huawei Watch 4",
+        "Huawei Watch 5"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 332.41,
+      "author": "vmv105",
+      "download_url": "https://4pda.to/forum/dl/post/35343128/SVALBARD%2BW.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-013",
+      "name": "SVALBARD",
+      "filename": "SVALBARD GT.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6",
+        "Huawei Watch Ultimate",
+        "Huawei Watch 3",
+        "Huawei Watch 4",
+        "Huawei Watch 5"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 332.67,
+      "author": "vmv105",
+      "download_url": "https://4pda.to/forum/dl/post/35343129/SVALBARD%2BGT.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-014",
+      "name": "ST-60 Россия",
+      "filename": "ST 60 Russia.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 783.36,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/35344137/ST%2B60%2BRussia.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Заряд, шаги, погода и уведомления.",
+      "features": []
+    },
+    {
+      "id": "4pda-015",
+      "name": "ST-60 Россия (модификация)",
+      "filename": "ST 60 Russia1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 821.77,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/35344427/ST%2B60%2BRussia1.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Модифицированная версия ST-60 Россия.",
+      "features": []
+    },
+    {
+      "id": "4pda-016",
+      "name": "Луч",
+      "filename": "luch.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 643.1,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/35346300/luch.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Однострелочный дизайн, заряд и уведомления.",
+      "features": []
+    },
+    {
+      "id": "4pda-017",
+      "name": "MakModGreen",
+      "filename": "MakModGreen.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 5 Pro",
+        "Huawei Watch GT 6",
+        "Huawei Watch GT 6 Pro"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 1515.52,
+      "author": "ortoffen",
+      "download_url": "https://4pda.to/forum/dl/post/35350226/MakModGreen.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Тапы на шагах, калориях и ЧСС. AOD.",
+      "features": [
+        "AOD",
+        "Тап-зоны"
+      ]
+    },
+    {
+      "id": "4pda-018",
+      "name": "GBG_VM",
+      "filename": "GBG2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 502.83,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35351885/GBG2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-019",
+      "name": "GBG_VM",
+      "filename": "GBG_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 643.4,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35351891/GBG_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-020",
+      "name": "ARD_F4",
+      "filename": "ARD1F4_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 213.98,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35353767/ARD1F4_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-021",
+      "name": "ARD_F4",
+      "filename": "ARD2F4_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 214.7,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35353770/ARD2F4_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-022",
+      "name": "ARD_F4",
+      "filename": "ARD3F4_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 215.68,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35353773/ARD3F4_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-023",
+      "name": "CS-R_VM",
+      "filename": "CSGR_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Комбинированный",
+      "screen": "43 мм",
+      "size_kb": 229.35,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35363122/CSGR_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Несколько цветовых вариантов, AOD.",
+      "features": []
+    },
+    {
+      "id": "4pda-024",
+      "name": "CS-R_VM",
+      "filename": "CSOR_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Комбинированный",
+      "screen": "43 мм",
+      "size_kb": 242.73,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35363123/CSOR_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Несколько цветовых вариантов, AOD.",
+      "features": []
+    },
+    {
+      "id": "4pda-025",
+      "name": "CS-R_VM",
+      "filename": "CSORED_S_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Комбинированный",
+      "screen": "43 мм",
+      "size_kb": 227.74,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35363322/CSORED_S_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Несколько цветовых вариантов, AOD.",
+      "features": []
+    },
+    {
+      "id": "4pda-026",
+      "name": "White on Black",
+      "filename": "white on black.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2",
+        "Honor Watch GS Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 613.91,
+      "author": "alexander700",
+      "download_url": "https://4pda.to/forum/dl/post/35360437/white%2Bon%2Bblack.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-027",
+      "name": "Vm1000",
+      "filename": "Vm1000 GT.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6",
+        "Huawei Watch Ultimate",
+        "Huawei Watch 3",
+        "Huawei Watch 4",
+        "Huawei Watch 5"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 638.42,
+      "author": "vmv105",
+      "download_url": "https://4pda.to/forum/dl/post/35362047/Vm1000%2BGT.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Красная шкала заряда, оранжевые цифры шагов, тап-зоны.",
+      "features": []
+    },
+    {
+      "id": "4pda-028",
+      "name": "Vm1000",
+      "filename": "Vm1000 W.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6",
+        "Huawei Watch Ultimate",
+        "Huawei Watch 3",
+        "Huawei Watch 4",
+        "Huawei Watch 5"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 855.65,
+      "author": "vmv105",
+      "download_url": "https://4pda.to/forum/dl/post/35362048/Vm1000%2BW.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Вариант Vm1000.",
+      "features": []
+    },
+    {
+      "id": "4pda-029",
+      "name": "ZKinGreenForestMOD",
+      "filename": "ZKinGreenForestMOD.gt4_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2",
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6",
+        "Honor Watch GS Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 515.18,
+      "author": "vasia1371",
+      "download_url": "https://4pda.to/forum/dl/post/35362948/ZKinGreenForestMOD.gt4_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Порт-мод с анимацией значков, полный AOD.",
+      "features": [
+        "Анимация",
+        "AOD"
+      ]
+    },
+    {
+      "id": "4pda-030",
+      "name": "ZKinGreenForestMOD",
+      "filename": "ZKinGreenForestMOD2.gt2_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 476.65,
+      "author": "vasia1371",
+      "download_url": "https://4pda.to/forum/dl/post/35362963/ZKinGreenForestMOD2.gt2_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Версия для GT 2.",
+      "features": []
+    },
+    {
+      "id": "4pda-031",
+      "name": "CLU_VM",
+      "filename": "CLU_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 725.58,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35363226/CLU_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-032",
+      "name": "CLU_VM",
+      "filename": "CLU2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 557.42,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/35368305/CLU2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-033",
+      "name": "RENGER",
+      "filename": "RENGER glass.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 973.0,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/35367651/RENGER%2Bglass.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Версия с эффектом стекла.",
+      "features": []
+    },
+    {
+      "id": "4pda-034",
+      "name": "RENGER",
+      "filename": "RENGER 1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 834.85,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/35367652/RENGER%2B1.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9020",
+      "source": "4PDA",
+      "description": "Версия без эффекта стекла.",
+      "features": []
+    },
+    {
+      "id": "4pda-035",
+      "name": "NF WFT0112",
+      "filename": "NFWFT0112.watch_d2.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch D2",
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro",
+        "Huawei Watch Fit 5",
+        "Huawei Watch Fit 5 Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 740.69,
+      "author": "NoteFan",
+      "download_url": "https://4pda.to/forum/dl/post/36696055/NFWFT0112.watch_d2.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Тап-зоны: минуты — таймер, секунды — секундомер, дата — сон.",
+      "features": [
+        "Тап-зоны"
+      ]
+    },
+    {
+      "id": "4pda-036",
+      "name": "OPC-_VM",
+      "filename": "OPC2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 225.36,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36697144/OPC2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-037",
+      "name": "OPC-_VM",
+      "filename": "OPCR2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 229.78,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36697146/OPCR2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-038",
+      "name": "OPC-_VM",
+      "filename": "OPC_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 202.03,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36697151/OPC_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-039",
+      "name": "OPC-_VM",
+      "filename": "OPCR_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 207.26,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36697158/OPCR_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-040",
+      "name": "OPC-4_VM",
+      "filename": "OPC4_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 177.35,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36697174/OPC4_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-041",
+      "name": "OPC-4_VM",
+      "filename": "OPCR4_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 181.46,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36697177/OPCR4_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-042",
+      "name": "ST 90",
+      "filename": "ST 90.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 1894.4,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/36697563/ST%2B90.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Без пароля.",
+      "features": []
+    },
+    {
+      "id": "4pda-043",
+      "name": "NF CARBON",
+      "filename": "NF CARBON.gt5_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 3 Pro",
+        "Huawei Watch GT 3 SE",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 5 Pro",
+        "Huawei Watch GT 6",
+        "Huawei Watch GT 6 Pro",
+        "Huawei Watch GT 7",
+        "Huawei Watch GT 7 Pro",
+        "Huawei Watch Ultimate",
+        "Huawei Watch Ultimate 2"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 789.85,
+      "author": "NoteFan",
+      "download_url": "https://4pda.to/forum/dl/post/36701322/NF%2BCARBON.gt5_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Тап-зоны, AOD, быстрые действия.",
+      "features": [
+        "AOD",
+        "Тап-зоны"
+      ]
+    },
+    {
+      "id": "4pda-044",
+      "name": "NF CARBON FIT",
+      "filename": "NF CARBON FIT.fit3.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch D2",
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro",
+        "Huawei Watch Fit 5",
+        "Huawei Watch Fit 5 Pro"
+      ],
+      "type": "Комбинированный",
+      "screen": "43 мм",
+      "size_kb": 650.54,
+      "author": "NoteFan",
+      "download_url": "https://4pda.to/forum/dl/post/36701355/NF%2BCARBON%2BFIT.fit3.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Версия для семейства Fit, тапы и AOD.",
+      "features": [
+        "AOD",
+        "Тап-зоны"
+      ]
+    },
+    {
+      "id": "4pda-045",
+      "name": "JHC_VM",
+      "filename": "JHC2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 849.4,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36712052/JHC2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-046",
+      "name": "JHC_VM",
+      "filename": "JHC_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 967.57,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36712055/JHC_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-047",
+      "name": "ST 91 LumiNox",
+      "filename": "ST 91 LumiNox.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 2785.92,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/36717242/ST%2B91%2BLumiNox.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Без пароля.",
+      "features": []
+    },
+    {
+      "id": "4pda-048",
+      "name": "ST 92 MARQ",
+      "filename": "ST 92 MARQ.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 2211.84,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/36718532/ST%2B92%2BMARQ.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Без пароля.",
+      "features": []
+    },
+    {
+      "id": "4pda-049",
+      "name": "NF DBZ114",
+      "filename": "NF DBZ114.fit5_pro.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch D2",
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro",
+        "Huawei Watch Fit 5",
+        "Huawei Watch Fit 5 Pro"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 323.98,
+      "author": "NoteFan",
+      "download_url": "https://4pda.to/forum/dl/post/36726622/NF%2BDBZ114.fit5_pro.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Тап-зоны для таймера, секундомера, сна и тренировок.",
+      "features": []
+    },
+    {
+      "id": "4pda-050",
+      "name": "ST 93 Red Skull",
+      "filename": "ST 93 Red Skull.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 2498.56,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/36730333/ST%2B93%2BRed%2BSkull.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Без пароля.",
+      "features": []
+    },
+    {
+      "id": "4pda-051",
+      "name": "NST_VM",
+      "filename": "NST2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 1085.44,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36730542/NST2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-052",
+      "name": "NST_VM",
+      "filename": "NST_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 1105.92,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36730546/NST_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-053",
+      "name": "MVO_VM",
+      "filename": "MVO2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 888.26,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36733694/MVO2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-054",
+      "name": "MVO_VM",
+      "filename": "MVO_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Аналоговый",
+      "screen": "46 мм",
+      "size_kb": 1023.78,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36733697/MVO_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-055",
+      "name": "NF JND0162",
+      "filename": "NF_JND0162.gt5_46.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 3 Pro",
+        "Huawei Watch GT 3 SE",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 5 Pro",
+        "Huawei Watch GT 6",
+        "Huawei Watch GT 6 Pro",
+        "Huawei Watch GT 7",
+        "Huawei Watch GT 7 Pro",
+        "Huawei Watch Ultimate",
+        "Huawei Watch Ultimate 2"
+      ],
+      "type": "Комбинированный",
+      "screen": "46 мм",
+      "size_kb": 1249.28,
+      "author": "NoteFan",
+      "download_url": "https://4pda.to/forum/dl/post/36742830/NF_JND0162.gt5_46.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Пять сменных фонов, палитра и усложнение.",
+      "features": [
+        "Сменные фоны",
+        "Тап-зоны"
+      ]
+    },
+    {
+      "id": "4pda-056",
+      "name": "ISW_VM",
+      "filename": "ISW2_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 2"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 1105.92,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36745260/ISW2_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-057",
+      "name": "ISW_VM",
+      "filename": "ISW_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4",
+        "Huawei Watch GT 5",
+        "Huawei Watch GT 6"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 1116.16,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36745264/ISW_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-058",
+      "name": "ISW_VM",
+      "filename": "ISW4_VM.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 5"
+      ],
+      "type": "Цифровой",
+      "screen": "43 мм",
+      "size_kb": 1423.36,
+      "author": "vitami",
+      "download_url": "https://4pda.to/forum/dl/post/36745268/ISW4_VM.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "",
+      "features": []
+    },
+    {
+      "id": "4pda-059",
+      "name": "ST 94",
+      "filename": "ST 94.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 3",
+        "Huawei Watch GT 4"
+      ],
+      "type": "Цифровой",
+      "screen": "46 мм",
+      "size_kb": 2037.76,
+      "author": "Starik202",
+      "download_url": "https://4pda.to/forum/dl/post/36751686/ST%2B94.hwt",
+      "post_url": "https://4pda.to/forum/index.php?showtopic=1001247&st=9560",
+      "source": "4PDA",
+      "description": "Без пароля.",
+      "features": []
+    },
+    {
+      "id": "github-060",
+      "name": "AppleUltraRed",
+      "filename": "AppleUltraRed.fit4_pro.2.1.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 205.75,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/AppleUltraRed/AppleUltraRed.fit4_pro.2.1.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/AppleUltraRed/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-061",
+      "name": "AppleUltraRedNext",
+      "filename": "AppleUltraRedNext.fit4_pro.2.1.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 248.22,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/AppleUltraRedNext/AppleUltraRedNext.fit4_pro.2.1.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/AppleUltraRedNext/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-062",
+      "name": "AppleUltraRedNext2",
+      "filename": "AppleUltraRedNext.fit4_pro.2.1.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 226.28,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/AppleUltraRedNext2/AppleUltraRedNext.fit4_pro.2.1.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/AppleUltraRedNext2/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-063",
+      "name": "FunctionalForHikes",
+      "filename": "FunctionalForHikes.fit4_pro.2.8.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 194.68,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/FunctionalForHikes/FunctionalForHikes.fit4_pro.2.8.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/FunctionalForHikes/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-064",
+      "name": "FunctionalForHikes2",
+      "filename": "FunctionalForHikes2.fit4_pro.2.8.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 159.68,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/FunctionalForHikes2/FunctionalForHikes2.fit4_pro.2.8.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/FunctionalForHikes2/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-065",
+      "name": "NikeCombo",
+      "filename": "NikeCombo.fit4_pro.2.7.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 153.57,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/NikeCombo/NikeCombo.fit4_pro.2.7.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/NikeCombo/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-066",
+      "name": "NikeComboLessAOD",
+      "filename": "NikeComboLessAOD.fit4_pro.2.7.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 161.9,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/NikeComboLessAOD/NikeComboLessAOD.fit4_pro.2.7.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/NikeComboLessAOD/cover.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-067",
+      "name": "NikeComboSteps",
+      "filename": "NikeComboSteps.fit4_pro.2.7.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 158.41,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/NikeComboSteps/NikeComboSteps.fit4_pro.2.7.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/NikeComboSteps/cover.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-068",
+      "name": "SpaceRed",
+      "filename": "SpaceRed.fit4_pro.2.8.2.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 418.1,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/SpaceRed/SpaceRed.fit4_pro.2.8.2.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/SpaceRed/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-069",
+      "name": "SpaceRed2",
+      "filename": "SpaceRedV2.fit4_pro.2.8.2.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch Fit 3",
+        "Huawei Watch Fit 4",
+        "Huawei Watch Fit 4 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 448.39,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/SpaceRed2/SpaceRedV2.fit4_pro.2.8.2.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/fit_3_4_4pro/SpaceRed2/screen.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-070",
+      "name": "Gt6Nike",
+      "filename": "Gt6Nike.gt6_41.2.7.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 6 41 мм"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 98.08,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/gt6_41/Gt6Nike/Gt6Nike.gt6_41.2.7.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/gt6_41/Gt6Nike/cover.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    },
+    {
+      "id": "github-071",
+      "name": "FocusWGTru",
+      "filename": "FocusWGTru.gt6_46_pro.2.8.1.hwt",
+      "language": "Русский",
+      "models": [
+        "Huawei Watch GT 6 46 мм",
+        "Huawei Watch GT 6 Pro"
+      ],
+      "type": "Не указан в публикации",
+      "screen": "Не указан в публикации",
+      "size_kb": 338.38,
+      "author": "anrinion",
+      "download_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/gt6_46_pro/FocusWGTru/FocusWGTru.gt6_46_pro.2.8.1.hwt",
+      "post_url": "https://github.com/anrinion/huawei-watchfaces",
+      "preview_url": "https://raw.githubusercontent.com/anrinion/huawei-watchfaces/main/gt6_46_pro/FocusWGTru/cover.jpg",
+      "source": "GitHub: anrinion/huawei-watchfaces",
+      "description": "Репозиторий заявляет, что все интерфейсные надписи на русском; присутствует AOD.",
+      "features": [
+        "AOD"
+      ],
+      "license": "Автор разрешает изменять и распространять; сохранить ссылку на источник."
+    }
+  ]
+}
