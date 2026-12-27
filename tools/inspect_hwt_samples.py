@@ -93,8 +93,29 @@ for sample_name in ("1.hwt", "2.hwt"):
                                     "prefix": x["data"][:24].hex() if x["data"] is not None else None}
                                    for x in nested],
                     }, ensure_ascii=True))
+                    for child in nested:
+                        if child["wire"] == 2 and child["data"]:
+                            try:
+                                subfields = parse_protobuf_fields(child["data"])
+                                if subfields:
+                                    print("V1_DEEP_SHAPE:", json.dumps({
+                                        "group": group_number, "kind": sample_kind,
+                                        "parent_field": child["field"],
+                                        "fields": [{"field": x["field"], "wire": x["wire"],
+                                                    "value": x["value"],
+                                                    "text": x["data"].decode("ascii", "replace")
+                                                            if x["data"] is not None else None}
+                                                   for x in subfields],
+                                    }, ensure_ascii=True))
+                            except Exception:
+                                pass
                 except Exception as exc:
                     print("V1_NESTED_ERROR:", group_number, sample_kind, type(exc).__name__, str(exc))
+        if sample_name == "2.hwt":
+            print("V1_IMAGE_DIMENSIONS:", json.dumps([
+                {"index": im.index + 1, "width": im.width, "height": im.height,
+                 "format": im.format} for im in face.images
+            ], ensure_ascii=True))
 
     print(json.dumps({
         "title": face.title, "device": face.device_name, "screen_code": face.screen_code,
