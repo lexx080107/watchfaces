@@ -2,6 +2,14 @@
 from collections import Counter
 from pathlib import Path
 import json
+import sys
+
+# When executed as ``python tools/inspect_hwt_samples.py``, Python places
+# tools/ (not the repository root) at sys.path[0]. Add the checkout root so
+# the application package can be imported reliably in GitHub Actions.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from glorydial_next.porting.huawei_hwt import open_hwt
 from glorydial_next.porting.converter import port_huawei_semantic, PortingError
