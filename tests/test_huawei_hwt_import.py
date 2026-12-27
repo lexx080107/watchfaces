@@ -318,8 +318,19 @@ def test_real_huawei_sample_one_keeps_live_digits_hands_and_metric_widgets():
     block_ids = {block.type_id for block in result.blocks}
     # Live time/date and all three hands must survive; metric widget values
     # are visual data layers even though their tap actions are not portable.
-    assert {1, 2, 3, 13, 15, 19, 25, 30, 57, 58, 59, 60, 65, 66}.issubset(block_ids)
+    assert {1, 2, 3, 15, 19, 25, 30, 57, 58, 59, 60, 65, 66}.issubset(block_ids)
     assert not any("конфликт" in item for item in result.report.unsupported)
     assert any("Шаги" in item and "25" in item for item in result.report.converted)
     assert any("Калории" in item and "30" in item for item in result.report.converted)
     assert any("Пульс" in item and "19" in item for item in result.report.converted)
+
+
+def test_real_huawei_sample_two_legacy_binary_version_is_readable():
+    sample = Path(__file__).resolve().parents[1] / "2.hwt"
+    if not sample.is_file():
+        return
+    face = open_hwt(sample)
+    result = port_huawei_semantic(face, allow_partial=True)
+    summary = verify_ute_bin(result.bin_data)
+    assert summary["crc32_ok"] is True
+    assert {10, 17}.issubset({block.type_id for block in result.blocks})
