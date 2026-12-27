@@ -78,11 +78,11 @@ for sample_name in ("1.hwt", "2.hwt"):
                 "layers": len(layer_entries), "widgets": len(widget_entries),
             }, ensure_ascii=True))
             samples = [("layer", x["data"]) for x in layer_entries[:1]]
-            if widget_entries:
-                widget_fields = parse_protobuf_fields(widget_entries[0]["data"])
-                children = [x for x in widget_fields if x["field"] == 6 and x["wire"] == 2]
-                if children:
-                    samples.append(("widget_child", children[0]["data"]))
+            samples.extend(
+                (f"container_field_{field['field']}", field["data"])
+                for field in group_fields
+                if field["field"] in {2, 4, 8} and field["wire"] == 2
+            )
             for sample_kind, sample_data in samples:
                 try:
                     nested = parse_protobuf_fields(sample_data)
