@@ -346,4 +346,4 @@ def test_real_huawei_sample_two_legacy_binary_version_is_readable():
     summary = verify_ute_bin(result.bin_data)
     assert summary["crc32_ok"] is True
     block_ids = {block.type_id for block in result.blocks}
-    assert {10, 11, 15, 17, 57, 58, 59, 60, 65, 66}.issubset(block_ids)
+    assert {10, 11, 15, 17, 19, 25, 33, 57, 58, 59, 60, 65, 66}.issubset(block_ids)
