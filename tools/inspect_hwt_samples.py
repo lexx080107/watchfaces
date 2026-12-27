@@ -28,7 +28,7 @@ def print_binary_header(path: Path) -> None:
     try:
         with zipfile.ZipFile(path) as outer:
             payload = outer.read("com.huawei.watchface")
-        if payload.startswith(b"PK\\x03\\x04"):
+        if payload.startswith(b"PK\x03\x04"):
             with zipfile.ZipFile(BytesIO(payload)) as inner:
                 name = next((n for n in inner.namelist()
                              if n.lower().endswith("watchface.bin")), None)
@@ -53,7 +53,7 @@ for sample_name in ("1.hwt", "2.hwt"):
     if not path.is_file():
         print(f"MISSING: {path}")
         continue
-    print(f"\\n===== {path.name} =====")
+    print(f"===== {path.name} =====")
     print_binary_header(path)
     try:
         face = open_hwt(path)
