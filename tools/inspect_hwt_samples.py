@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from glorydial_next.porting.huawei_hwt import open_hwt, parse_protobuf_fields
+from glorydial_next.porting.huawei_hwt import open_hwt
 from glorydial_next.porting.converter import port_huawei_semantic
 
 def print_binary_header(path: Path) -> None:
@@ -60,63 +60,6 @@ for sample_name in ("1.hwt", "2.hwt"):
     except Exception as exc:
         print("HWT_PARSE_ERROR:", type(exc).__name__, str(exc))
         continue
-    print(f"\n===== {path.name} =====")
-    if sample_name == "2.hwt":
-        # Version 1 stores layer wrappers differently from version 2. Print a
-        # bounded wire-level outline to identify the actual nested draw message.
-        root_fields = parse_protobuf_fields(face.layout)
-        groups = [field for field in root_fields if field["field"] == 1 and field["wire"] == 2]
-        for group_number, group_entry in enumerate(groups, 1):
-            group_fields = parse_protobuf_fields(group_entry["data"])
-            layer_entries = [field for field in group_fields if field["field"] == 5 and field["wire"] == 2]
-            widget_entries = [field for field in group_fields if field["field"] == 8 and field["wire"] == 2]
-            print("V1_GROUP_SHAPE:", json.dumps({
-                "group": group_number,
-                "fields": [{"field": x["field"], "wire": x["wire"], "value": x["value"],
-                            "length": len(x["data"]) if x["data"] is not None else None}
-                           for x in group_fields],
-                "layers": len(layer_entries), "widgets": len(widget_entries),
-            }, ensure_ascii=True))
-            samples = [("layer", x["data"]) for x in layer_entries[:1]]
-            samples.extend(
-                (f"container_field_{field['field']}", field["data"])
-                for field in group_fields
-                if field["field"] in {2, 4, 8} and field["wire"] == 2
-            )
-            for sample_kind, sample_data in samples:
-                try:
-                    nested = parse_protobuf_fields(sample_data)
-                    print("V1_NESTED_SHAPE:", json.dumps({
-                        "group": group_number, "kind": sample_kind,
-                        "fields": [{"field": x["field"], "wire": x["wire"], "value": x["value"],
-                                    "length": len(x["data"]) if x["data"] is not None else None,
-                                    "prefix": x["data"][:24].hex() if x["data"] is not None else None}
-                                   for x in nested],
-                    }, ensure_ascii=True))
-                    for child in nested:
-                        if child["wire"] == 2 and child["data"]:
-                            try:
-                                subfields = parse_protobuf_fields(child["data"])
-                                if subfields:
-                                    print("V1_DEEP_SHAPE:", json.dumps({
-                                        "group": group_number, "kind": sample_kind,
-                                        "parent_field": child["field"],
-                                        "fields": [{"field": x["field"], "wire": x["wire"],
-                                                    "value": x["value"],
-                                                    "text": x["data"].decode("ascii", "replace")
-                                                            if x["data"] is not None else None}
-                                                   for x in subfields],
-                                    }, ensure_ascii=True))
-                            except Exception:
-                                pass
-                except Exception as exc:
-                    print("V1_NESTED_ERROR:", group_number, sample_kind, type(exc).__name__, str(exc))
-        if sample_name == "2.hwt":
-            print("V1_IMAGE_DIMENSIONS:", json.dumps([
-                {"index": im.index + 1, "width": im.width, "height": im.height,
-                 "format": im.format} for im in face.images
-            ], ensure_ascii=True))
-
     print(json.dumps({
         "title": face.title, "device": face.device_name, "screen_code": face.screen_code,
         "size": [face.width, face.height], "image_count": face.image_count,
