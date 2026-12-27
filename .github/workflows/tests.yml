@@ -27,4 +27,4 @@ jobs:
       - name: Run automated tests
         env:
           QT_QPA_PLATFORM: offscreen
-        run: python -m pytest -q
+        run: python -m pytest -q tests --import-mode=importlib
