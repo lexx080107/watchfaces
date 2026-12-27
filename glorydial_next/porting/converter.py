@@ -406,7 +406,7 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
     if width_was_rounded:
         report.warnings.append("Целевая ширина была нечётной и округлена вверх до чётного значения: формат UTE BIN V3/V4 требует чётную ширину.")
     if face.screen_experimental:
-        report.warnings.append("Профиль экрана Huawei экспериментальный или неизвестный; геометрию нужно проверить на устройстве.")
+        report.unsupported.append("Профиль экрана Huawei экспериментальный или неизвестный; строгий экспорт требует подтверждения геометрии.")
     if face.unknown_layout_fields:
         report.warnings.append(
             "Сохранены неизвестные поля protobuf Huawei (они не используются при переносе известных слоёв): "
@@ -427,9 +427,9 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
     if face.widget_count:
         report.warnings.append(f"В Huawei есть {face.widget_count} интерактивных контейнеров. Отображаемые значения можно перенести, но зоны нажатия и запуск приложений не поддерживаются.")
     if face.has_separate_aod:
-        report.warnings.append("Отдельный aod.bin сохранён в исходных ресурсах проекта, но самостоятельный режим AOD в целевом BIN пока не реализован.")
+        report.unsupported.append("Отдельный aod.bin сохранён в исходных ресурсах, но самостоятельный режим AOD в целевом BIN не реализован.")
     if face.has_xml_layout:
-        report.warnings.append("В пакете есть watch_face_config.xml; он сохранён как исходный ресурс, но используется основная разметка watchface.bin.")
+        report.unsupported.append("В пакете есть watch_face_config.xml; исходный XML сохранён, но его соответствие watchface.bin пока не подтверждено.")
     if any(layer.ambient_mode for layer in face.layers):
         report.warnings.append("Найдены AOD/ambient-дубликаты слоёв. Они не добавляются повторно в основной экран BIN.")
     if any(layer.kind == "image" and layer.group != 0 and layer.images and not layer.ambient_mode for layer in face.layers):
