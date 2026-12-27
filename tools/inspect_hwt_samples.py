@@ -1,8 +1,11 @@
 """Print a semantic inventory of the real Huawei HWT regression samples."""
 from collections import Counter
 from pathlib import Path
+from io import BytesIO
 import json
+import struct
 import sys
+import zipfile
 
 # GitHub Actions on Windows may use cp1252 for stdout. HWT metadata contains
 # Russian names, so force UTF-8 before printing any decoded archive content.
@@ -20,12 +23,43 @@ if str(ROOT) not in sys.path:
 from glorydial_next.porting.huawei_hwt import open_hwt
 from glorydial_next.porting.converter import port_huawei_semantic
 
+def print_binary_header(path: Path) -> None:
+    """Show the embedded Huawei binary header even if the current parser rejects it."""
+    try:
+        with zipfile.ZipFile(path) as outer:
+            payload = outer.read("com.huawei.watchface")
+        if payload.startswith(b"PK\\x03\\x04"):
+            with zipfile.ZipFile(BytesIO(payload)) as inner:
+                name = next((n for n in inner.namelist()
+                             if n.lower().endswith("watchface.bin")), None)
+                if not name:
+                    print("BINARY_HEADER: nested package has no watchface.bin")
+                    return
+                payload = inner.read(name)
+        if len(payload) >= 16:
+            values = struct.unpack_from("<HHIII", payload, 0)
+            print("BINARY_HEADER:", json.dumps({
+                "length": len(payload), "first16": payload[:16].hex(),
+                "version": values[0], "layout_len": values[1],
+                "table_len": values[2], "data_len": values[3],
+                "reserved": values[4],
+            }, ensure_ascii=True))
+    except Exception as exc:
+        print("BINARY_HEADER_ERROR:", type(exc).__name__, str(exc))
+
+
 for sample_name in ("1.hwt", "2.hwt"):
     path = ROOT / sample_name
     if not path.is_file():
         print(f"MISSING: {path}")
         continue
-    face = open_hwt(path)
+    print(f"\\n===== {path.name} =====")
+    print_binary_header(path)
+    try:
+        face = open_hwt(path)
+    except Exception as exc:
+        print("HWT_PARSE_ERROR:", type(exc).__name__, str(exc))
+        continue
     print(f"\n===== {path.name} =====")
     print(json.dumps({
         "title": face.title, "device": face.device_name, "screen_code": face.screen_code,
