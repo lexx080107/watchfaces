@@ -407,7 +407,13 @@ def _decode_layout(layout: bytes, images: list[HwtImage]) -> tuple[list[HwtLayer
                         ))
                         continue
                     sequence = parse_protobuf_fields(sequence_data)
-                    raw_names = [_str(entry["data"]) for entry in sequence if entry["wire"] == 2]
+                    # Huawei pads digit arrays with empty string slots. They
+                    # are not broken image references and must not invalidate
+                    # the ten real digit sprites.
+                    raw_names = [
+                        name for entry in sequence if entry["wire"] == 2
+                        if (name := _str(entry["data"]))
+                    ]
                     parsed = [_image_index(name) for name in raw_names]
                     refs = [value for value in parsed if value is not None and 0 <= value < len(images)]
                     invalid = [name for name, value in zip(raw_names, parsed)
