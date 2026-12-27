@@ -295,18 +295,31 @@ def test_unknown_protobuf_layout_and_layer_fields_block_strict_export(tmp_path):
     face = open_hwt(path)
     assert face.layers[0].unknown_fields
     assert face.unknown_layout_fields
-    try:
-        port_huawei_semantic(face)
-    except PortingError as exc:
-        assert exc.report
-        assert any("неизвестные поля" in item for item in exc.report.unsupported)
-    else:
-        raise AssertionError("unknown Huawei protobuf fields must block strict porting")
+    # Unknown protobuf metadata is retained and warned about, but does not
+    # prevent the known visual/dynamic layers from being exported.
+    result = port_huawei_semantic(face)
+    assert any("неизвестные protobuf-поля" in item for item in result.report.warnings)
+    assert any("неизвестные поля" in item for item in result.report.warnings)
+    assert not any("неизвестные поля" in item for item in result.report.unsupported)
     project = build_editable_project(face)
     assert project.metadata["hwt_unknown_layout_fields"]
     assert project.metadata["hwt_layers"][0]["unknown_fields"]
-    partial = port_huawei_semantic(face, allow_partial=True)
-    assert any("неизвестные поля" in item for item in partial.report.unsupported)
     manifest = extract_hwt(path, tmp_path / "unknown_fields_extracted")
     assert manifest["unknown_layout_fields"]
     assert manifest["layers"][0]["unknown_fields"]
+
+
+def test_real_huawei_sample_one_keeps_live_digits_hands_and_metric_widgets():
+    sample = Path(__file__).resolve().parents[1] / "1.hwt"
+    if not sample.is_file():
+        return
+    face = open_hwt(sample)
+    result = port_huawei_semantic(face, allow_partial=True)
+    block_ids = {block.type_id for block in result.blocks}
+    # Live time/date and all three hands must survive; metric widget values
+    # are visual data layers even though their tap actions are not portable.
+    assert {1, 2, 3, 13, 15, 19, 25, 30, 57, 58, 59, 60, 65, 66}.issubset(block_ids)
+    assert not any("конфликт" in item for item in result.report.unsupported)
+    assert any("Шаги" in item and "25" in item for item in result.report.converted)
+    assert any("Калории" in item and "30" in item for item in result.report.converted)
+    assert any("Пульс" in item and "19" in item for item in result.report.converted)
