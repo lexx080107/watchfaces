@@ -146,7 +146,7 @@ class MainWindow(QMainWindow):
         self.layers.add_shape.connect(self.add_shape)
         self.layers.delete.connect(self.delete_element)
         self.layers.visibility.connect(self.set_visibility)
-        self.properties.applied.connect(self.apply_properties)
+        self.properties.changed.connect(self.apply_properties)
         self.canvas.selection_changed.connect(self.select_element)
         self.canvas.element_moved.connect(self.move_element)
 
@@ -275,8 +275,8 @@ class MainWindow(QMainWindow):
         for key, value in values.items():
             if key in {"name", "x", "y", "width", "height", "rotation", "text", "font_size", "color"}:
                 setattr(element, key, value)
-        self._refresh()
-        self.canvas.select_element(element_id)
+        self.canvas.update_element(element)
+        self._update_status()
 
     def set_visibility(self, element_id: str, visible: bool):
         element = self.project.get_element(element_id)
