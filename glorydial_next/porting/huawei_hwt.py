@@ -279,7 +279,7 @@ def _decode_huawei_binary(data: bytes) -> tuple[bytes, bytes, list[HwtImage]]:
     if len(data) < 16:
         raise ValueError("Внутренний файл Huawei слишком короткий.")
     version, layout_len, table_len, data_len, reserved = struct.unpack_from("<HHIII", data, 0)
-    if version != VERSION or reserved != 0:
+    if version not in (1, VERSION) or reserved != 0:
         raise ValueError(f"Неизвестная версия бинарного HWT: {version}.")
     layout_end = len(data) - table_len - data_len
     if layout_end < 16 or table_len % 8 or layout_end - 16 != layout_len or data_len < 8:
