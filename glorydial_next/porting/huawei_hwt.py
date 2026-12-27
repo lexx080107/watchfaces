@@ -355,6 +355,121 @@ def _decode_layout(layout: bytes, images: list[HwtImage]) -> tuple[list[HwtLayer
         "arc": {1, 2, 3, 4, 5, 6, 7, 8, 12},
     }
 
+    # Legacy GT/GT2 version-1 layouts use a different protobuf shape from
+    # the version-2 Theme Studio layout. Detect the old digit-set records:
+    # group label 6 -> field 8 -> field 10 (repeated 3-digit image names).
+    legacy_groups = []
+    for group_entry in _all(root, 1):
+        gf = parse_protobuf_fields(group_entry["data"])
+        label = _num(gf, 1)
+        if label == 6 and any(_sub(parse_protobuf_fields(item["data"]), 10) is not None
+                              for item in _all(gf, 8)):
+            legacy_groups.append((label, gf))
+    legacy_layout = bool(legacy_groups)
+
+    if legacy_layout:
+        for group_index, group_entry in enumerate(_all(root, 1)):
+            gf = parse_protobuf_fields(group_entry["data"])
+            label = _num(gf, 1)
+
+            # Legacy static image placement: field 2 contains image name, X, Y.
+            if label == 0:
+                for layer_index, item in enumerate(_all(gf, 2)):
+                    fields = parse_protobuf_fields(item["data"])
+                    raw_name = _str(_sub(fields, 1))
+                    image_index = _image_index(raw_name)
+                    invalid = []
+                    image_refs = []
+                    if image_index is not None and 0 <= image_index < len(images):
+                        image_refs = [image_index]
+                        width, height = images[image_index].width, images[image_index].height
+                    else:
+                        width = height = 0
+                        invalid = [raw_name]
+                    result.append(HwtLayer(
+                        name="Фоновое изображение", kind="image", group=0,
+                        layer_index=layer_index, images=image_refs,
+                        x=_num(fields, 2), y=_num(fields, 3),
+                        width=width, height=height, invalid_image_references=invalid,
+                        raw_fields={"legacy_type": 0},
+                    ))
+
+            # Legacy digit sequence: X, Y, value source, then image refs 0..9.
+            elif label == 6:
+                for layer_index, item in enumerate(_all(gf, 8)):
+                    fields = parse_protobuf_fields(item["data"])
+                    sequence_data = _sub(fields, 10)
+                    if sequence_data is None:
+                        result.append(HwtLayer(
+                            name=f"Цифровой элемент {layer_index + 1}", kind="unknown",
+                            group=1, layer_index=layer_index,
+                            unknown_fields=["legacy digit record has no image sequence"],
+                        ))
+                        continue
+                    sequence = parse_protobuf_fields(sequence_data)
+                    raw_names = [_str(entry["data"]) for entry in sequence if entry["wire"] == 2]
+                    parsed = [_image_index(name) for name in raw_names]
+                    refs = [value for value in parsed if value is not None and 0 <= value < len(images)]
+                    invalid = [name for name, value in zip(raw_names, parsed)
+                               if value is None or not (0 <= value < len(images))]
+                    source = _num(fields, 3)
+                    width = images[refs[0]].width if refs else 0
+                    height = images[refs[0]].height if refs else 0
+                    result.append(HwtLayer(
+                        name=value_labels.get(source, f"Цифровой показатель {source}"),
+                        kind="digit", group=1, layer_index=layer_index,
+                        images=refs, source=source, x=_num(fields, 1),
+                        y=_num(fields, 2), width=width, height=height,
+                        invalid_image_references=invalid,
+                        raw_fields={"legacy_type": 6, "source": source},
+                    ))
+
+            # Legacy rotary indicators (e.g. steps/battery ratios). The source
+            # IDs are retained even though UTE has no confirmed rotary-ratio block.
+            elif label == 2:
+                for layer_index, item in enumerate(_all(gf, 4)):
+                    fields = parse_protobuf_fields(item["data"])
+                    raw_name = _str(_sub(fields, 1))
+                    image_index = _image_index(raw_name)
+                    refs = [image_index] if image_index is not None and 0 <= image_index < len(images) else []
+                    invalid = [] if refs else ([raw_name] if raw_name else ["missing image reference"])
+                    source = _num(fields, 14)
+                    result.append(HwtLayer(
+                        name=value_labels.get(source, f"Вращающийся индикатор {source}"),
+                        kind="rotary", group=2, layer_index=layer_index,
+                        images=refs, source=source,
+                        x=_num(fields, 2), y=_num(fields, 3),
+                        width=_num(fields, 4), height=_num(fields, 5),
+                        pivot_x=_num(fields, 6), pivot_y=_num(fields, 7),
+                        start_angle=_num(fields, 10), end_angle=_num(fields, 11),
+                        invalid_image_references=invalid,
+                        raw_fields={"legacy_type": 2, "source": source},
+                    ))
+
+            # Legacy native text/data fields: position, size, RGB, data source,
+            # alignment, font/style and alpha. Unknown source/font codes remain
+            # visible in the report rather than silently disappearing.
+            elif label == 3:
+                for layer_index, item in enumerate(_all(gf, 5)):
+                    fields = parse_protobuf_fields(item["data"])
+                    source = _num(fields, 8)
+                    color = (
+                        max(0, min(255, _num(fields, 5))),
+                        max(0, min(255, _num(fields, 6))),
+                        max(0, min(255, _num(fields, 7))),
+                        max(0, min(255, _num(fields, 12, 255))),
+                    )
+                    result.append(HwtLayer(
+                        name=value_labels.get(source, f"Текст / показатель {source}"),
+                        kind="text", group=3, layer_index=layer_index,
+                        source=source, x=_num(fields, 1), y=_num(fields, 2),
+                        width=_num(fields, 3), height=_num(fields, 4),
+                        color=color, align=_num(fields, 9),
+                        font_code=_num(fields, 11),
+                        raw_fields={"legacy_type": 3, "source": source},
+                    ))
+        return result, unknown_layout_fields
+
     def read_layer(layer_data: bytes, group: int, index: int, is_widget: bool = False) -> None:
         lf = parse_protobuf_fields(layer_data)
         content = next((f for f in lf if f["wire"] == 2 and f["field"] >= 3), None)
@@ -545,10 +660,16 @@ def _find_cover(entries: dict[str, bytes], inner_entries: dict[str, bytes], imag
 
 
 def _count_widget_containers(layout: bytes) -> int:
-    """Count Huawei widget containers even when they have no child layers."""
+    """Count tap containers, excluding legacy type-6 digit-sequence elements."""
     try:
         root = parse_protobuf_fields(layout)
-        return sum(len(_all(parse_protobuf_fields(group["data"]), 8)) for group in _all(root, 1))
+        count = 0
+        for group in _all(root, 1):
+            fields = parse_protobuf_fields(group["data"])
+            if _num(fields, 1) == 6:
+                continue
+            count += len(_all(fields, 8))
+        return count
     except Exception:
         return 0
 
