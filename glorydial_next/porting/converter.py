@@ -493,23 +493,27 @@ def port_huawei_semantic(face: HuaweiFace, target_width: int | None = None,
                 continue
             image = face.images[layer.images[0]].image
             frames = _normalize_frames([image], sx, sy)
-            # Huawei rotate_rect is the screen-space box; rotate_point_hand is its pivot within the image.
+            # Huawei's pivot coordinates are expressed in the decoded hand bitmap,
+            # while rotate_rect is a larger screen-space rotation viewport. UTE stores
+            # the pivot as the block X/Y anchor and the actual bitmap dimensions in
+            # ArrowInfo; comparing pivot_x with rotate_rect.width was incorrect.
             px, py = round(layer.pivot_x * sx), round(layer.pivot_y * sy)
             x = round(layer.x * sx) + px
             y = round(layer.y * sy) + py
-            full_length = min(255, round(layer.height * sy))
+            full_length = min(255, round(image.height * sy))
             to_center = min(255, py)
-            width = min(255, round((layer.width or image.width) * sx))
+            width = min(255, round(image.width * sx))
             arrow = (full_length, to_center, width)
-            expected_center_x = (layer.width or image.width) / 2
-            if abs(layer.pivot_x - expected_center_x) > 1:
-                report.unsupported.append(f"{layer.name}: Huawei использует горизонтальную точку вращения X={layer.pivot_x}, а целевой UTE BIN задаёт точку только по центру ширины; при частичном переносе возможен сдвиг.")
+            if abs(layer.pivot_x - image.width / 2) > 1:
+                report.unsupported.append(f"{layer.name}: точка вращения X={layer.pivot_x} не совпадает с центром исходного изображения шириной {image.width}; UTE не хранит горизонтальное смещение pivot.")
+            if layer.height and image.height * sy > 255:
+                report.warnings.append(f"{layer.name}: длина изображения стрелки ограничена 255 px полем ArrowInfo UTE.")
+            if layer.width and image.width * sx > 255:
+                report.warnings.append(f"{layer.name}: ширина изображения стрелки ограничена 255 px полем ArrowInfo UTE.")
             if layer.start_angle or layer.end_angle not in (0, 360):
                 report.unsupported.append(f"{layer.name}: диапазон углов Huawei {layer.start_angle}–{layer.end_angle}° не хранится в UTE ArrowInfo; перенести его без потерь нельзя.")
             if layer.source == 151:
                 report.unsupported.append(f"{layer.name}: 24-часовой режим Huawei не имеет подтверждённого эквивалента в стандартном часовом блоке UTE; в частичном режиме используется ближайший вариант.")
-            if layer.width and layer.height and (image.width != layer.width or image.height != layer.height):
-                report.unsupported.append(f"{layer.name}: изображение стрелки {image.width}×{image.height} отличается от Huawei rotate_rect {layer.width}×{layer.height}; точное масштабирование и якорь не подтверждены.")
             report.converted.append(f"{layer.name} → блок {type_id} (стрелка)")
         elif layer.kind in ("digit", "number"):
             if type_id is None or not layer.images:
