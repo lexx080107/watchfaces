@@ -152,6 +152,23 @@ class WatchCanvasView(QGraphicsView):
         self.scene_ref.blockSignals(False)
         self.fit_to_view()
 
+    def update_element(self, element: Element) -> None:
+        """Update one rendered item in place for responsive property editing."""
+        item = self.items_by_id.get(element.element_id)
+        if item is None:
+            return
+        pixmap = self._render_element(element)
+        item.setPixmap(pixmap)
+        if element.kind == "shape" and element.shape_type == "hand":
+            item.setTransformOriginPoint(pixmap.width() / 2, pixmap.height())
+        else:
+            item.setTransformOriginPoint(pixmap.width() / 2, pixmap.height() / 2)
+        item.setPos(element.x, element.y)
+        item.setRotation(element.rotation)
+        item.setZValue(element.z + 1)
+        item.setVisible(element.visible)
+        item.update()
+
     def _selection_changed(self) -> None:
         selected = self.scene_ref.selectedItems()
         self.selection_changed.emit(selected[0].element_id if selected else "")
