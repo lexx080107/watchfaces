@@ -80,3 +80,16 @@ def test_all_panels_exist_before_menus_are_built():
         assert assignments[widget_name] < menu_call_line, (
             f"self.{widget_name} must be initialized before _build_menus()"
         )
+
+
+def test_property_panel_emits_live_changes_without_apply_button():
+    panel = (ROOT / "glorydial_next" / "ui" / "panels" / "widgets.py").read_text(encoding="utf-8")
+    main = MAIN_WINDOW.read_text(encoding="utf-8")
+    canvas = (ROOT / "glorydial_next" / "ui" / "canvas.py").read_text(encoding="utf-8")
+    assert "changed = pyqtSignal(str, dict)" in panel
+    assert "control.valueChanged.connect(self._emit_change)" in panel
+    assert "self.name.textEdited.connect(self._emit_change)" in panel
+    assert "self.properties.changed.connect(self.apply_properties)" in main
+    assert "self.canvas.update_element(element)" in main
+    assert "def update_element(self, element: Element)" in canvas
+    assert "Применить изменения" not in panel
