@@ -42,6 +42,12 @@ class Element:
     def __post_init__(self) -> None:
         if self.kind not in VALID_KINDS:
             raise ValueError(f"Unsupported element kind: {self.kind}")
+        try:
+            self.width = int(round(self.width))
+            self.height = int(round(self.height))
+            self.font_size = int(round(self.font_size))
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("Размеры элемента и размер шрифта должны быть числами.") from exc
         if self.width < 1 or self.height < 1:
             raise ValueError("Element width and height must be positive")
         if self.font_size < 1:
