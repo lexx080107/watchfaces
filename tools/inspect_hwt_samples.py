@@ -75,6 +75,9 @@ for sample_name in ("1.hwt", "2.hwt"):
             "group": layer.group, "source": layer.source, "x": layer.x, "y": layer.y,
             "width": layer.width, "height": layer.height, "images": layer.images,
             "defaults": layer.default_images, "sign_image": layer.sign_image,
+            "sign_size": ([face.images[layer.sign_image].width, face.images[layer.sign_image].height]
+                          if layer.sign_image is not None and 0 <= layer.sign_image < len(face.images)
+                          else None),
             "pivot": [layer.pivot_x, layer.pivot_y],
             "angles": [layer.start_angle, layer.end_angle],
             "radius": layer.radius, "line_width": layer.line_width,
