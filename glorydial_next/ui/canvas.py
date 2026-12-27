@@ -59,7 +59,10 @@ class WatchCanvasView(QGraphicsView):
         self.scene_ref.selectionChanged.connect(self._selection_changed)
 
     def _render_element(self, element: Element) -> QPixmap:
-        width, height = max(1, element.width), max(1, element.height)
+        # QPixmap dimensions must be integers; model validation normally
+        # guarantees this, but keep the rendering boundary defensive too.
+        width = max(1, int(round(element.width)))
+        height = max(1, int(round(element.height)))
         pixmap = QPixmap(width, height)
         pixmap.fill(Qt.GlobalColor.transparent)
         if element.kind == "image":
